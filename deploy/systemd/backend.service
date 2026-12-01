@@ -6,7 +6,9 @@ After=network.target postgresql.service
 User=REPLACE_VM_USERNAME
 WorkingDirectory=/opt/backend
 EnvironmentFile=/etc/lab/app.env
-ExecStart=/opt/backend/venv/bin/gunicorn -w 2 -b 192.168.53.20:8000 "app:create_app()"
+
+ExecStart=/opt/backend/venv/bin/gunicorn -w 2 -b 192.168.53.20:8000 --access-logfile - --error-logfile - "app:create_app()"
+
 Restart=always
 
 [Install]
