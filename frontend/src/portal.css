@@ -1,0 +1,749 @@
+
+/* STUDENT REGISTRATION PORTAL */
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172b4d;
+  background: #f4f7fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: block;
+  min-width: 320px;
+  background: #f4f7fc;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.portal-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f8ff, #edf3fb);
+}
+
+/* HEADER */
+
+.portal-header {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e3eaf4;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  box-shadow: 0 3px 16px rgba(18, 44, 89, 0.05);
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.portal-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #eaf1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.portal-brand strong {
+  display: block;
+  font-size: 21px;
+  color: #17345f;
+  font-weight: 750;
+}
+
+.portal-brand span {
+  display: block;
+  font-size: 12px;
+  color: #8290a5;
+  margin-top: 3px;
+}
+
+/* NAVIGATION */
+
+.portal-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.portal-nav button {
+  font-family: inherit;
+  background: transparent;
+  color: #475569;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.portal-nav button:hover {
+  background: #edf4ff;
+  color: #185ac4;
+}
+
+.portal-nav button.active {
+  color: #1d58b8;
+  background: #eaf1ff;
+  border-color: #cfe0ff;
+}
+
+.portal-nav button.logout-button {
+  background: #183d78;
+  color: white;
+  border-color: #183d78;
+}
+
+.portal-nav button.logout-button:hover {
+  background: #102d5a;
+}
+
+/* MAIN CONTENT */
+
+.portal-main.portal-main-single {
+  width: 100%;
+  max-width: 1120px;
+  margin: 45px auto;
+  padding: 0 24px;
+  display: block;
+  flex: 1;
+  min-height: 0;
+}
+
+.portal-content.portal-content-single {
+  width: 100%;
+  background: white;
+  border-radius: 20px;
+  padding: 40px 48px;
+  border: 1px solid #e4eaf4;
+  box-shadow: 0 12px 40px rgba(32, 62, 105, 0.07);
+  min-height: 530px;
+}
+
+.portal-page-intro {
+  padding-bottom: 22px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e6ebf3;
+}
+
+.content-eyebrow {
+  display: block;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.portal-page-intro p {
+  color: #74839a;
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+.portal-page {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.portal-page h1,
+.portal-page h2 {
+  color: #16345f;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  margin: 0 0 28px;
+}
+
+/* FORMS */
+
+.portal-page form {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  background: #fff;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.portal-page form > div {
+  margin-bottom: 20px;
+}
+
+.portal-page label {
+  display: block;
+  color: #40516d;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.portal-page input,
+.portal-page select,
+.portal-page textarea {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  font: inherit;
+  font-size: 15px;
+  color: #1e293b;
+  background: #fbfcff;
+  border: 1px solid #cfd9e8;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 6px 0 18px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.portal-page input:focus,
+.portal-page select:focus,
+.portal-page textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.portal-page button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin: 4px 8px 4px 0;
+}
+
+.portal-page button:hover {
+  background: #1d4ed8;
+}
+
+.portal-page button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* LOGIN MODE SWITCH */
+
+.login-mode-switch {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.portal-page .login-mode-switch button {
+  background: #f0f4fa;
+  color: #455875;
+  border: 1px solid #dce5f1;
+  padding: 12px 22px;
+}
+
+.portal-page .login-mode-switch button.selected {
+  color: white;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.login-helper {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+.portal-page .continue-button {
+  background: #eaf1ff;
+  border-color: #cbdfff;
+  color: #1851ac;
+  margin-top: 18px;
+}
+
+.portal-page .continue-button:hover {
+  background: #dceaff;
+}
+
+/* RECORDS */
+
+.portal-page ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.portal-page li {
+  background: #f8faff;
+  padding: 22px;
+  border: 1px solid #e1e9f5;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ADMIN DASHBOARD */
+
+.admin-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.admin-panel-heading h2 {
+  margin: 8px 0;
+}
+
+.admin-panel-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 2px;
+}
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.admin-stat {
+  padding: 24px;
+  border-radius: 14px;
+  background: #edf4ff;
+  border: 1px solid #dce9fb;
+}
+
+.admin-stat span {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.admin-stat strong {
+  display: block;
+  font-size: 32px;
+  color: #193e78;
+  margin-top: 8px;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.admin-table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table th {
+  color: #334155;
+  background: #f1f5fb;
+}
+
+.role-badge {
+  display: inline-block;
+  background: #e3efff;
+  color: #1e50a4;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-role {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.admin-error {
+  background: #fff1f2;
+  color: #be123c;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+/* FOOTER */
+
+.portal-footer {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 12px;
+  gap: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .portal-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .portal-header {
+    padding: 18px;
+  }
+
+  .portal-nav button {
+    padding: 9px 11px;
+  }
+
+  .portal-main.portal-main-single {
+    padding: 0 14px;
+    margin: 20px auto;
+  }
+
+  .portal-content.portal-content-single {
+    padding: 25px 20px;
+  }
+
+  .portal-page h1,
+  .portal-page h2 {
+    font-size: 25px;
+  }
+
+  .admin-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-footer {
+    flex-direction: column;
+  }
+}
+
+/* STUDENT RECORDS PAGE */
+
+.records-page {
+  width: 100%;
+}
+
+.records-heading {
+  margin-bottom: 28px;
+}
+
+.records-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 1.5px;
+}
+
+.records-heading h2 {
+  margin: 10px 0 6px;
+  font-size: 28px;
+  color: #16345f;
+}
+
+.records-heading p,
+.records-list-heading p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.records-form-section {
+  background: #f8faff;
+  padding: 24px;
+  border: 1px solid #e1eaf5;
+  border-radius: 15px;
+  margin-bottom: 36px;
+}
+
+.records-form-section h3,
+.records-list-heading h3 {
+  font-size: 19px;
+  margin: 0 0 20px;
+  color: #17345c;
+}
+
+.records-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.records-field {
+  min-width: 0;
+}
+
+.records-page .records-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #475569;
+}
+
+.records-page .records-field input {
+  width: 100%;
+  max-width: none;
+  padding: 12px 14px;
+  background: white;
+}
+
+.records-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portal-page .records-cancel-btn {
+  background: white;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.portal-page .records-cancel-btn:hover {
+  background: #f1f5f9;
+}
+
+.records-list-section {
+  margin-top: 24px;
+}
+
+.records-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.records-list-heading h3 {
+  margin-bottom: 6px;
+}
+
+.records-count {
+  background: #eaf1ff;
+  color: #2057b2;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.records-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.records-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.records-table thead {
+  background: #eef4fc;
+}
+
+.records-table th {
+  padding: 17px 15px;
+  color: #38506f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.records-table td {
+  padding: 16px 15px;
+  border-top: 1px solid #e8edf5;
+  font-size: 13px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.records-table tbody tr:nth-child(even) {
+  background: #f8faff;
+}
+
+.records-table tbody tr:hover {
+  background: #eef5ff;
+}
+
+.records-name {
+  font-weight: 700;
+  color: #19385f !important;
+}
+
+.records-id {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.records-row-actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.portal-page .records-row-actions button {
+  padding: 8px 13px;
+  font-size: 12px;
+  margin: 0;
+}
+
+.portal-page .records-row-actions .records-edit-btn {
+  background: #eaf1ff;
+  color: #1d4ed8;
+  border: 1px solid #cbdfff;
+}
+
+.portal-page .records-row-actions .records-edit-btn:hover {
+  background: #dbeafe;
+}
+
+.portal-page .records-row-actions .records-delete-btn {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+}
+
+.portal-page .records-row-actions .records-delete-btn:hover {
+  background: #ffe4e6;
+}
+
+.records-empty {
+  padding: 28px;
+  text-align: center;
+  color: #64748b;
+  background: #f8faff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.records-alert {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.records-alert-error {
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.records-alert-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+@media (max-width: 650px) {
+  .records-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .records-form-section {
+    padding: 18px;
+  }
+}
+
+
+/* Restore simple vertical Add Record form */
+
+.records-page .records-form-section {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 35px;
+}
+
+.records-page .records-form-section form {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.records-page .records-form-grid {
+  display: block;
+}
+
+.records-page .records-field {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.records-page .records-field input {
+  width: 100%;
+  max-width: 100%;
+  background: #ffffff;
+  margin-bottom: 0;
+}
+
+.records-page .records-form-actions {
+  margin-top: 10px;
+}
+
+.records-page .records-table {
+  min-width: 580px;
+}
