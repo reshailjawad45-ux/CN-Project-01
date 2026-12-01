@@ -173,3 +173,44 @@ Container IP addresses may change when containers are recreated. Internal commun
 ### Result
 
 Docker deployment and core application security tests completed successfully. Remaining network analysis, troubleshooting and final comparison documentation are pending.
+
+
+## Day 6 – Docker Network Analysis and Native Deployment Verification
+**Date:** 1 December 2026  
+**Completed by:** Partner A (BSCS25053)
+
+### Docker Deployment
+- Verified container startup and database health after VM restart.
+- Inspected Docker bridge network, subnet, gateway and container IP addresses.
+- Verified internal service-name resolution.
+- Verified iptables NAT, DNAT and MASQUERADE rules.
+- Confirmed HTTPS port 443 is accessible while ports 80, 8000 and 5432 are closed on the Docker VM host.
+- Verified DNAT packet forwarding through packet counters.
+- Successfully removed and recreated all containers while preserving PostgreSQL data through the named volume `docker_dbdata`.
+- Collected container CPU, memory and image-size information.
+
+### Native Deployment
+- Verified VM IP addressing, listening sockets and memory usage.
+- Verified TLS 1.3, certificate trust and HTTPS connectivity.
+- Enabled Gunicorn HTTP access logging and verified HTTP 200 and 401 responses in backend journal logs.
+- Deployed Partner B's updated frontend.
+- Verified that stale records are cleared when the user session becomes invalid.
+
+### Resource Comparison
+
+| Deployment | Observed Memory Usage |
+|---|---:|
+| Native WEB VM | 325 MiB |
+| Native API VM | 451 MiB |
+| Native deployment total | 776 MiB |
+| Docker VM | 524 MiB |
+| Docker containers combined | 130.57 MiB |
+
+Docker deployment showed approximately 32.5% lower total VM memory usage under the observed idle conditions. These measurements are not a controlled performance benchmark.
+
+### Remaining Tasks
+- Break and Fix troubleshooting exercises.
+- Final networking comparison and written answers.
+- Final report and submission package preparation.
+
+The original third-machine pre-firewall scan remains unavailable; existing firewall evidence will be documented accurately.
