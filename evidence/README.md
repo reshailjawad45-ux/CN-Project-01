@@ -252,3 +252,32 @@ Both native and Docker deployments successfully support the updated frontend. Ex
 The Docker session-handling test confirmed that stale records are cleared after authentication is removed. The original database record was successfully retrieved after logging in again.
 
 **Status:** Updated frontend deployment and functionality verification completed. Break & Fix exercises are pending.
+
+## Day 7 – Break and Fix Troubleshooting
+
+**Date:** 2 December 2026
+
+Both partners completed the six-fault troubleshooting exercise on the native VM deployment. Each partner injected three faults while the other diagnosed and resolved them.
+
+| Fault | Injected By | Fixed By | Status |
+|---|---|---|---|
+| Incorrect backend binding | Partner A | Partner B | Resolved |
+| Incorrect subnet mask | Partner A | Partner B | Resolved |
+| Incorrect firewall rule order | Partner A | Partner B | Resolved |
+| Incorrect NGINX reverse proxy port | Partner B | Partner A | Resolved |
+| Incorrect database password | Partner B | Partner A | Resolved |
+| Excessively strict rate limiting | Partner B | Partner A | Resolved |
+
+### Final Verification
+
+- All six injected faults were resolved.
+- HTTPS health endpoint returned HTTP 200 OK with `db:true`.
+- Both NGINX proxy destinations were restored to port 8000.
+- Original login rate limiting configuration was restored.
+- Rate limiting test returned four HTTP 401 and six HTTP 429 responses.
+- NGINX configuration validation was successful.
+- Admin login and registered user retrieval were verified after troubleshooting.
+- Available troubleshooting screenshots were uploaded to the evidence directory.
+- No snapshot rollback was required to resolve the faults.
+
+Detailed diagnostic steps, timings and root causes will be included in the final project report.
