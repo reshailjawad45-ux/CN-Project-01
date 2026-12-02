@@ -214,3 +214,41 @@ Docker deployment showed approximately 32.5% lower total VM memory usage under t
 - Final report and submission package preparation.
 
 The original third-machine pre-firewall scan remains unavailable; existing firewall evidence will be documented accurately.
+
+
+## Day 7 – Updated Frontend Deployment and Verification (02 December 2026)
+
+**Completed by Partner A – BSCS25053**
+
+### Tasks Completed
+
+- Synchronized the native and Docker deployments with Partner B's latest frontend improvements.
+- Deployed the updated production frontend on the native WEB VM.
+- Updated the Docker repository and restarted the NGINX web container without removing the persistent database volume.
+- Verified HTTPS health endpoint with HTTP 200 OK and successful database connectivity.
+- Verified student login, record creation, retrieval, modification and deletion.
+- Verified the new Admin Dashboard on both deployments.
+- Confirmed that student accounts cannot access the admin portal.
+- Verified session handling by manually removing the authentication cookie and confirming that previously displayed records were cleared.
+- Confirmed that existing database records and user accounts remained preserved.
+
+### Evidence Screenshots
+
+| Screenshot | Description |
+|---|---|
+| day7_native_updated_portal.jpg | Updated native student management portal |
+| day7_native_student_crud.jpg | Native student record modification |
+| day7_native_admin_dashboard.jpg | Native Admin Dashboard verification |
+| day7_docker_record_created.jpg | Successful Docker record creation |
+| day7_docker_student_crud.jpg | Successful Docker record modification |
+| day7_docker_admin_dashboard.jpg | Docker Admin Dashboard and existing user roles |
+| day7_docker_student_admin_denied.jpg | Student account denied admin privileges |
+| day7_docker_expired_session_verified.jpg | Simulated session expiration and removal of stale records |
+
+### Deployment Result
+
+Both native and Docker deployments successfully support the updated frontend. Existing database records, user accounts, HTTPS certificates and deployment configurations were preserved.
+
+The Docker session-handling test confirmed that stale records are cleared after authentication is removed. The original database record was successfully retrieved after logging in again.
+
+**Status:** Updated frontend deployment and functionality verification completed. Break & Fix exercises are pending.
